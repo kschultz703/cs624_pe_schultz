@@ -32,7 +32,7 @@ class AddCountry extends React.Component {
         currency: '',
       },
       () => {
-        this.props.navigation.navigate('Cities');
+        this.props.navigation.navigate('Countries');
       }
     );
   };

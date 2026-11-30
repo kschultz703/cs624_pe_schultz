@@ -20,22 +20,27 @@ function CitiesStackScreen({ cities }) {
     );
   }
 
-  function CountryStackScreen({ countries }) {
-    function CountryPlaceholder() {
-      return (
-        <View>
-          <Text>Country Details Placeholder</Text>
-        </View>
-      )
-    }
-  }
-
   return (
     <Stack.Navigator>
       <Stack.Screen name="Cities">
         {(props) => <Cities {...props} cities={cities} />}
       </Stack.Screen>
       <Stack.Screen name="City" component={CityPlaceholder} />
+    </Stack.Navigator>
+  );
+}
+
+function CountryStackScreen({ countries }) {
+  function CountryPlaceholder() {
+    return (
+      <View>
+        <Text>Country Details Placeholder</Text>
+      </View>
+    )
+  }
+
+  return (
+    <Stack.Navigator>
       <Stack.Screen name="Countries">
         {(props) => <Countries {...props} countries={countries} />}
       </Stack.Screen>
