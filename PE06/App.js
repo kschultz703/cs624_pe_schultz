@@ -2,13 +2,14 @@ import React, { Component } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { colors } from './src/theme';
 
 import Cities from './src/Cities/Cities';
 import City from './src/Cities/City';
 import AddCity from './src/AddCity/AddCity';
 import Countries from './src/Countries/Countries';
+import Country from './src/Countries/Country';
 import AddCountry from './src/AddCountry/AddCountry';
-import { colors } from './src/theme';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -39,9 +40,36 @@ function CitiesStackScreen({ cities, addCity, addLocation }) {
   );
 }
 
+function CountriesStackScreen({ countries, addCountry, addCurrency }) {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: colors.primary,
+        },
+        headerTintColor: '#fff',
+      }}
+    >
+      <Stack.Screen
+        name="Countries"
+        children={(props) => (
+          <Countries {...props} countries={countries} addCountry={addCountry} addCurrency={addCurrency} />
+        )}
+      />
+      <Stack.Screen
+        name="Country"
+        children={(props) => (
+          <Country {...props} countries={countries} addCountry={addCountry} addCurrency={addCurrency} />
+        )}
+      />
+    </Stack.Navigator>
+  );
+}
+
 export default class App extends Component {
   state = {
     cities: [],
+    countries: [],
   };
 
   addCity = (city) => {
@@ -61,6 +89,25 @@ export default class App extends Component {
     ];
 
     this.setState({ cities });
+  };
+
+  addCountry = (country) => {
+    this.setState((prevState) => ({
+      countries: [...prevState.countries, { ...country, currencies: [] }],
+    }));
+  };
+
+  addCurrency = (currency, country) => {
+    const index = this.state.countries.findIndex((item) => item.id === country.id);
+    const updatedCountry = { ...this.state.countries[index], currencies: [...this.state.countries[index].currencies, currency] };
+
+    const countries = [
+      ...this.state.countries.slice(0, index),
+      updatedCountry,
+      ...this.state.countries.slice(index + 1),
+    ];
+
+    this.setState({ countries });
   };
 
   render() {
@@ -86,6 +133,28 @@ export default class App extends Component {
                 cities={this.state.cities}
                 addCity={this.addCity}
                 addLocation={this.addLocation}
+              />
+            )}
+          />
+          <Tab.Screen
+            name="CountriesNav"
+            children={(props) => (
+              <CountriesStackScreen
+                {...props}
+                countries={this.state.countries}
+                addCountry={this.addCountry}
+                addCurrency={this.addCurrency}
+              />
+            )}
+          />
+          <Tab.Screen
+            name="AddCountry"
+            children={(props) => (
+              <AddCountry
+                {...props}
+                countries={this.state.countries}
+                addCountry={this.addCountry}
+                addCurrency={this.addCurrency}
               />
             )}
           />
