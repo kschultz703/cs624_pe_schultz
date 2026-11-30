@@ -8,6 +8,7 @@ import City from './src/Cities/City';
 import AddCity from './src/AddCity/AddCity';
 import Countries from './src/Countries/Countries';
 import AddCountry from './src/AddCountry/AddCountry';
+import { colors } from './src/theme';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -17,7 +18,7 @@ function CitiesStackScreen({ cities, addCity, addLocation }) {
     <Stack.Navigator
       screenOptions={{
         headerStyle: {
-          backgroundColor: "#1976D2",
+          backgroundColor: colors.primary,
         },
         headerTintColor: '#fff',
       }}

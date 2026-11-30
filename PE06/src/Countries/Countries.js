@@ -14,7 +14,11 @@ export default class Countries extends React.Component {
   };
 
   navigate = (item) => {
-    this.props.navigation.navigate('Country', { country: item });
+    this.props.navigation.navigate('Country', { 
+      country: item,
+      countries: this.props.countries,
+      addCurrency: this.props.addCurrency,
+    });
   };
 
   render() {
