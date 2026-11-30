@@ -32,7 +32,7 @@ class AddCity extends React.Component {
         country: '',
       },
       () => {
-        this.props.navigation.navigate('Cities');
+        this.props.navigation.navigate('CitiesNav');
       }
     );
   };
