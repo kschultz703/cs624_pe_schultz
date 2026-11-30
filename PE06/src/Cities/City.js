@@ -24,13 +24,11 @@ class City extends React.Component {
     addLocation(location, city);
 
     this.setState({ name: '', info: '' });
-    this.props.navigation.navigate('Cities');
   };
 
   render() {
-    const { cities, city } = this.props.route.params;
-
-    // Derive the updated version of the city from the global cities array
+    const { city } = this.props.route.params;
+    const cities = this.props.cities || this.props.route.params.cities || [];
     const updatedCity = cities.find((item) => item.id === city.id) || city;
 
     return (
