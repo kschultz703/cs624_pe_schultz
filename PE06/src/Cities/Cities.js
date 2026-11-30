@@ -14,7 +14,11 @@ export default class Cities extends React.Component {
   };
 
   navigate = (item) => {
-    this.props.navigation.navigate('City', { city: item });
+    this.props.navigation.navigate('City', {
+      city: item,
+      cities: this.props.cities,
+      addLocation: this.props.addLocation,
+    });
   };
 
   render() {

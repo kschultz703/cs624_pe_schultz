@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { Component } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { NavigationContainer } from '@react-navigation/native';
 
 import Cities from './src/Cities/Cities';
+import City from './src/Cities/City';
 import AddCity from './src/AddCity/AddCity';
 import Countries from './src/Countries/Countries';
 import AddCountry from './src/AddCountry/AddCountry';
@@ -11,72 +12,84 @@ import AddCountry from './src/AddCountry/AddCountry';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
-function CitiesStackScreen({ cities }) {
-  function CityPlaceholder() {
+function CitiesStackScreen({ cities, addCity, addLocation }) {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: "#1976D2",
+        },
+        headerTintColor: '#fff',
+      }}
+    >
+      <Stack.Screen
+        name="Cities"
+        children={(props) => (
+          <Cities {...props} cities={cities} addCity={addCity} addLocation={addLocation} />
+        )}
+      />
+      <Stack.Screen
+        name="City"
+        children={(props) => (
+          <City {...props} cities={cities} addCity={addCity} addLocation={addLocation} />
+        )}
+      />
+    </Stack.Navigator>
+  );
+}
+
+export default class App extends Component {
+  state = {
+    cities: [],
+  };
+
+  addCity = (city) => {
+    this.setState((prevState) => ({
+      cities: [...prevState.cities, { ...city, locations: [] }],
+    }));
+  };
+
+  addLocation = (location, city) => {
+    const index = this.state.cities.findIndex((item) => item.id === city.id);
+    const updatedCity = { ...this.state.cities[index], locations: [...this.state.cities[index].locations, location] };
+
+    const cities = [
+      ...this.state.cities.slice(0, index),
+      updatedCity,
+      ...this.state.cities.slice(index + 1),
+    ];
+
+    this.setState({ cities });
+  };
+
+  render() {
     return (
-      <View>
-        <Text>City Details Placeholder</Text>
-      </View>
+      <NavigationContainer>
+        <Tab.Navigator>
+          <Tab.Screen
+            name="CitiesNav"
+            children={(props) => (
+              <CitiesStackScreen
+                {...props}
+                cities={this.state.cities}
+                addCity={this.addCity}
+                addLocation={this.addLocation}
+              />
+            )}
+          />
+          <Tab.Screen
+            name="AddCity"
+            children={(props) => (
+              <AddCity
+                {...props}
+                cities={this.state.cities}
+                addCity={this.addCity}
+                addLocation={this.addLocation}
+              />
+            )}
+          />
+        </Tab.Navigator>
+      </NavigationContainer>
     );
   }
-
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Cities">
-        {(props) => <Cities {...props} cities={cities} />}
-      </Stack.Screen>
-      <Stack.Screen name="City" component={CityPlaceholder} />
-    </Stack.Navigator>
-  );
-}
-
-function CountryStackScreen({ countries }) {
-  function CountryPlaceholder() {
-    return (
-      <View>
-        <Text>Country Details Placeholder</Text>
-      </View>
-    )
-  }
-
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Countries">
-        {(props) => <Countries {...props} countries={countries} />}
-      </Stack.Screen>
-      <Stack.Screen name="Country" component={CountryPlaceholder} />
-    </Stack.Navigator>
-  );
-}
-
-export default function App() {
-  const [cities, setCities] = useState([]);
-  const [countries, setCountries] = useState([])
-
-  const addCity = (city) => {
-    setCities((prevCities) => [...prevCities, city]);
-  };
-
-  const addCountry = (country) => {
-    setCountries((prevCountries) => [...prevCountries, country]);
-  };
-
-  return (
-    <NavigationContainer>
-      <Tab.Navigator>
-        <Tab.Screen name="Cities">
-          {(props) => <CitiesStackScreen {...props} cities={cities} />}
-        </Tab.Screen>
-        <Tab.Screen name="Add City">
-          {(props) => <AddCity {...props} addCity={addCity} />}
-        </Tab.Screen>
-        <Tab.Screen name="Countries">
-            {(props) => <CountryStackScreen {...props} countries={countries} />}
-        </Tab.Screen>
-        <Tab.Screen name="Add Country">
-            {(props) => <AddCountry {...props} addCountry={addCountry} />}
-        </Tab.Screen>
-      </Tab.Navigator>
-    </NavigationContainer>
-  );
 }
