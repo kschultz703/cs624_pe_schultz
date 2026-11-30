@@ -42,13 +42,13 @@ class AddCountry extends React.Component {
       <View style={styles.container}>
         <Text style={styles.heading}>Countries</Text>
         <TextInput
-          placeholder="Country Name"
+          placeholder="Country name"
           onChangeText={(val) => this.onChangeText('country', val)}
           style={styles.input}
           value={this.state.country}
         />
         <TextInput
-          placeholder="Currency Type"
+          placeholder="Currency"
           onChangeText={(val) => this.onChangeText('currency', val)}
           style={styles.input}
           value={this.state.currency}
