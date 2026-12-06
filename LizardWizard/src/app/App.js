@@ -1,9 +1,10 @@
 import { Text, View, StyleSheet } from "react-native";
 import ElementSelect from "./ElementSelect"
+import Start from "./Start"
 
-export default function Index() {
+export default function App() {
   return (
-    <ElementSelect/>
+    <Start/>
   );
 }
 
