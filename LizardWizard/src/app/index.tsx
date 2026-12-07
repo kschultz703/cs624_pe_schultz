@@ -5,9 +5,9 @@ const backgroundImage = require("../../assets/images/background_transparent.png"
 
 export default function Index() {
   return (
-    <ImageBackground source={backgroundImage} style={styles.background}>
+    //<ImageBackground source={backgroundImage} style={styles.background}>
       <App/>
-    </ImageBackground>
+    //</ImageBackground>
   );
 }
 

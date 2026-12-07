@@ -1,7 +1,7 @@
 import { Component } from 'react';
 import { StyleSheet, View, ScrollView} from 'react-native';
 import ElementCard from "./ElementCard";
-import Heading from "./Heading";
+import Heading from "./Components/Heading";
 
 const fireIcon = require("../../assets/images/fire.png");
 const waterIcon = require("../../assets/images/wave.png");

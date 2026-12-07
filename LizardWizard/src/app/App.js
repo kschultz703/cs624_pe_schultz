@@ -1,6 +1,6 @@
 import { Text, View, StyleSheet } from "react-native";
 import ElementSelect from "./ElementSelect"
-import Start from "./Start"
+import Start from "./Pages/Start"
 
 export default function App() {
   return (

@@ -1,6 +1,6 @@
 import { Text, View, StyleSheet } from "react-native";
-import Heading from "./Heading";
-import Button from "./Button";
+import Heading from "../Components/Heading";
+import Button from "../Components/Button";
 
 export default function Start() {
   return (
