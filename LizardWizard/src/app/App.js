@@ -1,10 +1,10 @@
 import { Text, View, StyleSheet } from "react-native";
 import ElementSelect from "./ElementSelect"
-import Start from "./Pages/Start"
+import StartMenu from "./Pages/StartMenu"
 
 export default function App() {
   return (
-    <Start/>
+    <StartMenu/>
   );
 }
 
