@@ -3,12 +3,12 @@ import Heading from "../Components/Heading";
 
 export default function Credits() {
   return (
-    <View>
+    <View style={styles.page}>
       <Heading headerText="About Lizard Wizards"/>
       <View style={styles.container}>
-        <Text>Lizard Wizards began development in late 2026 as Kaylee Schultz's final project for CS 624.</Text>
+        <Text style={styles.body}>Lizard Wizards began development in late 2026 as Kaylee Schultz's final project for CS 624.</Text>
         <Text>- Art -</Text>
-        <Text>
+        <Text style={styles.body}>
           The art for Lizard Wizards was drawn haphazardly by Kaylee Schultz, who has never seen a lizard before in her life.
           No AI was used in the production of these images.
         </Text>
@@ -18,6 +18,9 @@ export default function Credits() {
 }
 
 const styles = StyleSheet.create({
+    page: {
+      alignItems: "center",
+    },
     container: {
         alignItems: 'center',
         marginTop: 50,
@@ -29,7 +32,9 @@ const styles = StyleSheet.create({
         fontSize: 40,
         color: '#222222',
     },
-    bodyText: {
-      fontSize: 20,
+    body: {
+      fontSize: 15,
+      marginTop: 15,
+      marginBottom: 15,
     }
 });
