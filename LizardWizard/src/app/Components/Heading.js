@@ -8,7 +8,7 @@ const Heading = ({ headerText }) => (
 
 const styles = StyleSheet.create({
     header: {
-        marginTop: 80,
+        marginTop: 50,
         alignItems: 'center',
     },
     headerText: {

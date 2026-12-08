@@ -3,7 +3,7 @@ import { createStaticNavigation, useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import NewGame from "./NewGame";
 import LoadGame from "./LoadGame";
-import Credits from "./Credits";
+import About from "./About";
 import Heading from "../Components/Heading";
 import Button from "../Components/Button";
 
@@ -16,7 +16,7 @@ function StartMenuScreen() {
       <View style={styles.buttonContainer}>
         <Button text="New Game" onPress={() => navigation.navigate("NewGame")} isActive={true}/>
         <Button text="Load Game" onPress={() => navigation.navigate("LoadGame")} isActive={false}/>
-        <Button text="Credits" onPress={() => navigation.navigate("Credits")} isActive={true}/>
+        <Button text="About" onPress={() => navigation.navigate("About")} isActive={true}/>
       </View>
     </View>
   );
@@ -34,9 +34,9 @@ function LoadGameScreen() {
   );
 }
 
-function CreditsScreen() {
+function AboutScreen() {
   return (
-    <Credits/>
+    <About/>
   );
 }
 
@@ -46,7 +46,7 @@ const RootStack = createNativeStackNavigator({
     Start: StartMenuScreen,
     NewGame: NewGameScreen,
     LoadGame: LoadGameScreen,
-    Credits: CreditsScreen,
+    About: AboutScreen,
   }
 });
 
