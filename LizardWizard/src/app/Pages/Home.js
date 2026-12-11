@@ -1,7 +1,7 @@
 import { Text, View, StyleSheet } from "react-native";
 import Heading from "../Components/Heading";
 
-export default function Credits() {
+export default function Home() {
   return (
     <View style={styles.page}>
       <Heading headerText="Home"/>
