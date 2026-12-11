@@ -1,11 +1,12 @@
-import { Text, TouchableHighlight, StyleSheet } from "react-native";
+import { Text, Image, TouchableHighlight, StyleSheet } from "react-native";
 
-const Button = ({ text, onPress, isActive }) => (  
+const Button = ({ text, image, onPress, isActive=true, buttonWidth=200 }) => (
     <TouchableHighlight onPress={onPress}
-                        style={[styles.button, 
+                        style={[styles.button, { width: buttonWidth },
                         isActive ? styles.enabled : styles.disabled]}>
         <Text style={styles.text}>
             {text}
+            <Image source={image} style={styles.image}/>
         </Text>
     </TouchableHighlight>
 )
@@ -17,8 +18,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
     marginBottom: 5,
     alignItems: "center",
-    width: 200,
-
   },
   enabled: {
     backgroundColor: "#47a9d1",
@@ -29,6 +28,10 @@ const styles = StyleSheet.create({
   text: {
     color: "#ffffff",
     fontSize: 20,
+  },
+  image: {
+    height: 20,
+    width: 20,
   }
 });
 

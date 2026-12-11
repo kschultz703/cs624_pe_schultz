@@ -5,14 +5,25 @@ import save1 from "../SavedGameFiles/save1";
 import save2 from "../SavedGameFiles/save2";
 import save3 from "../SavedGameFiles/save3";
 
+const removeIcon = require("../../../assets/images/remove.png");
+
 export default function LoadGame(navigation) {
   return (
     <View style={styles.container}>
       <Heading headerText="Load Game"/>
       <View style={styles.buttonContainer}>
-        <Button text="Game #1" onPress={() => load(save1)} isActive={true}/>
-        <Button text="Game #2" onPress={() => load(save2)} isActive={true}/>
-        <Button text="Game #3" onPress={() => load(save3)} isActive={true}/>
+        <View style={styles.buttonRow}>
+          <Button text="Game #1" onPress={() => load(save1)}/>
+          <Button image={removeIcon} onPress={() => remove(save1)} buttonWidth={40}/>
+        </View>
+        <View style={styles.buttonRow}>
+          <Button text="Game #2" onPress={() => load(save2)}/>
+          <Button image={removeIcon} onPress={() => remove(save2)} buttonWidth={40}/>
+        </View>
+        <View style={styles.buttonRow}>
+          <Button text="Game #2" onPress={() => load(save3)} isActive={true}/>
+          <Button image={removeIcon} onPress={() => remove(save3)} buttonWidth={40}/>
+        </View>
       </View>
     </View>
   );
@@ -33,6 +44,9 @@ function load(save) {
   }
 };
 
+function remove(save){
+}
+
 const styles = StyleSheet.create({
   container: {
     height: 500,
@@ -42,4 +56,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginTop: 200,
   },
+  buttonRow: {
+    flexDirection: "row",
+    gap: 10,
+  }
 });
