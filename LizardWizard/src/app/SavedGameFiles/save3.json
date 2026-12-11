@@ -1,0 +1,8 @@
+{
+    "id": 3,
+    "username": "Crouton",
+    "money": "500",
+    "pets": [
+        { "id": "1", "petname": "Strawberry", "type": "frog", "color": "pink" }
+    ]
+}

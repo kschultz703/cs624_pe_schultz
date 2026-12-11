@@ -1,7 +1,8 @@
 {
-  "name": "Soup",
-  "money": "12330800",
-  "pets": [
-    { "id": "1", "name": "Strawberry", "type": "frog", "color": "pink" }
-  ]
+    "id": 1,
+    "username": "Soup",
+    "money": "500",
+    "pets": [
+      { "id": "1", "petname": "Strawberry", "type": "frog", "color": "pink" }
+    ]
 }
