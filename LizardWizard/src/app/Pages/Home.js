@@ -7,7 +7,9 @@ import UnderConstruction from "./UnderConstruction";
 const Tab = createBottomTabNavigator();
 
 export default function Home() {
-  <UnderConstruction/>
+  return(
+      <UnderConstruction/>
+  );
 }
 
 const styles = StyleSheet.create({
