@@ -15,9 +15,9 @@ function StartMenuScreen() {
     <View style={styles.container}>
       <Heading headerText="Lizard Wizards"/>
       <View style={styles.buttonContainer}>
-        <Button text="New Game" onPress={() => navigation.navigate("NewGame")} isActive={true}/>
-        <Button text="Load Game" onPress={() => navigation.navigate("LoadGame")} isActive={false}/>
-        <Button text="About" onPress={() => navigation.navigate("About")} isActive={true}/>
+        <Button text="New Game" onPress={() => navigation.navigate("NewGame")}/>
+        <Button text="Load Game" onPress={() => navigation.navigate("LoadGame")}/>
+        <Button text="About" onPress={() => navigation.navigate("About")}/>
       </View>
     </View>
   );
