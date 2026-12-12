@@ -7,10 +7,16 @@ export default function Credits() {
       <Heading headerText="About Lizard Wizards"/>
       <View style={styles.container}>
         <Text style={styles.body}>Lizard Wizards began development in late 2026 as Kaylee Schultz's final project for CS 624.</Text>
+
         <Text>- Art -</Text>
         <Text style={styles.body}>
-          The art for Lizard Wizards was drawn haphazardly by Kaylee Schultz, who has never seen a lizard before in her life.
+          The art for Lizard Wizards was drawn or edited haphazardly by Kaylee Schultz, who has never seen a lizard before in her life.
           No AI was used in the production of these images.
+        </Text>
+
+        <Text>- Contact Us -</Text>
+        <Text style={styles.body}>
+          For any questions regarding Lizard Wizards, please reach out to schultzkaylee@cityuniversity.edu.
         </Text>
       </View>
     </View>
