@@ -51,7 +51,7 @@ function AdventureScreen() {
 
 export default function GameMenu({ gameData }) {
   const { id, username, money: initialMoney, pets: initialPets } = gameData;
-  const [pets, setPets] = useState([initialPets]);
+  const [pets, setPets] = useState(Array.isArray(initialPets) ? initialPets : []);
   const [money, setMoney] = useState(initialMoney);
 
   const addPet = (pet) => {

@@ -3,6 +3,6 @@ import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 're
 
 export default function Pet({pet}) {
   return(
-      <Text>{item.petname}</Text>
+      <Text>{pet.petname}</Text>
   );
 }

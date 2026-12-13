@@ -21,7 +21,7 @@ export default class Pets extends React.Component {
     return (
       <ScrollView contentContainerStyle={[!pets.length && { flex: 1 }]}>
         <View style={[!pets.length && { justifyContent: 'center', flex: 1 }]}>
-          {!pets.length && <CenterMessage message="No saved cities!" />}
+          {!pets.length && <CenterMessage message="No saved pets!" />}
           {pets.map((item, index) => (
             <TouchableWithoutFeedback onPress={() => this.navigate(item)} key={index}>
               <View style={styles.petContainer}>
