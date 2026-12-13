@@ -36,9 +36,11 @@ const styles = StyleSheet.create({
         alignItems: "flex-end",
         marginTop: 10,
         marginRight: 10,
+        marginLeft: 10,
+        borderBottomWidth: 1,
     },
     cardContainer: {
-        backgroundColor: "#404142",
+        backgroundColor: "#4f5152",
         width: 250,
         height: 230,
         borderColor: "black",
@@ -46,6 +48,7 @@ const styles = StyleSheet.create({
         borderStyle: "solid",
         borderRadius: 20,
         alignItems: "center",
+        marginBottom: 10,
     },
     userimageContainer: {
         backgroundColor: "white",
