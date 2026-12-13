@@ -26,7 +26,7 @@ function PetsStackScreen({ pets }) {
         {(props) => <Pets {...props} pets={pets} />}
       </Stack.Screen>
       <Stack.Screen name="Pet">
-        {(props) => <Pet {...props} pets={pets} />}
+        {(props) => <Pet {...props}/>}
       </Stack.Screen>
     </Stack.Navigator>
   );
