@@ -17,9 +17,9 @@ function HomeScreen({username, money}) {
   );
 }
 
-function PetsScreen() {
+function PetsScreen(pets) {
   return(
-    <Pets/>
+    <Pets pets={pets}/>
   );
 }
 
@@ -37,7 +37,7 @@ function AdventureScreen() {
 
 export default function GameMenu({ gameData }) {
   const { id, username, money: initialMoney, pets: initialPets } = gameData;
-  const [pets, setPets] = useState(initialPets);
+  const [pets, setPets] = useState([initialPets]);
   const [money, setMoney] = useState(initialMoney);
 
   const addPet = (pet) => {
