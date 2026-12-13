@@ -1,7 +1,12 @@
 import UnderConstruction from "./UnderConstruction";
+import User from "../Components/User"
+import { View, Text, StyleSheet} from 'react-native'
 
-export default function Home() {
+export default function Home({username, money}) {
   return(
-      <UnderConstruction/>
+    <View>
+      <User username={username} money={money}/>
+    </View>
+      
   );
 }

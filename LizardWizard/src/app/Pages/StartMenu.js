@@ -41,9 +41,9 @@ function AboutScreen() {
   );
 }
 
-function GameMenuScreen() {
+function GameMenuScreen({ route }) {
   return (
-    <GameMenu/>
+    <GameMenu gameData={route.params}/>
   );
 }
 

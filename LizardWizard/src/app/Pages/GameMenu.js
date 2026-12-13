@@ -11,9 +11,9 @@ import Adventure from "./Adventure"
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
-function HomeScreen() {
+function HomeScreen({username, money}) {
   return(
-    <Home/>
+    <Home username={username} money={money}/>
   );
 }
 
@@ -35,9 +35,10 @@ function AdventureScreen() {
   )
 }
 
-export default function GameMenu() {
-  const [pets, setPets] = useState([]);
-  const [money, setMoney] = useState();
+export default function GameMenu({ gameData }) {
+  const { id, username, money: initialMoney, pets: initialPets } = gameData;
+  const [pets, setPets] = useState(initialPets);
+  const [money, setMoney] = useState(initialMoney);
 
   const addPet = (pet) => {
     setPets((prevPets) => [...prevPets, pet]);
@@ -52,7 +53,7 @@ export default function GameMenu() {
         <NavigationContainer>
             <Tab.Navigator>
                 <Tab.Screen name="Home">
-                  {(props) => <HomeScreen/>}
+                  {(props) => <HomeScreen username={username} money={money}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Pets">
                   {(props) => <PetsScreen/>}
