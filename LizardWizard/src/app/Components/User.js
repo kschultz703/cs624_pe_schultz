@@ -29,8 +29,6 @@ export default function User ({username, money}) {
         );
 }
 
-const profileCardColor = "dodgerblue";
-
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -42,7 +40,7 @@ const styles = StyleSheet.create({
     cardContainer: {
         backgroundColor: "#404142",
         width: 250,
-        height: 250,
+        height: 230,
         borderColor: "black",
         borderWidth: 1,
         borderStyle: "solid",
@@ -78,7 +76,9 @@ const styles = StyleSheet.create({
     },
     moneyContainer: {
         flexDirection: "row",
-        alignItems: "left",
+        alignSelf: "stretch",
+        justifyContent: "flex-start",
+        marginLeft: 15,
         marginTop: 10,
     },
     money: {
