@@ -1,20 +1,23 @@
-import UnderConstruction from "./UnderConstruction";
 import User from "../Components/User"
 import Announcement from "../Components/Announcement"
-import { View, Text, StyleSheet, ScrollView} from 'react-native'
+import Heading from "../Components/Heading"
+import { ScrollView} from 'react-native'
 
 const announcement = "Welcome to Lizard Wizards";
-const announcement_content = "";
+const announcement_content =  "Hello, and welcome to Lizard Wizards! " +
+                              "Several features of the site are still under development. " + 
+                              "Please check the developer log for a list. ";
 const devlog = "Developer Log";
-const devlog_content = "";
+const devlog_content =  "Upcoming features for Lizard Wizards include Adventure Mode " +
+                        "and accessibility features such as Light Mode / Dark Mode customization.";
+
 export default function Home({username, money}) {
   return(
-    <View>
+    <ScrollView>
       <User username={username} money={money}/>
-      <ScrollView>
-        <Announcement title={announcement} content={announcement_content}/>
-        <Announcement title={devlog} content={devlog_content}/>
-      </ScrollView>
-    </View>
+      <Heading headerText="Announcements"/>
+      <Announcement title={announcement} content={announcement_content}/>
+      <Announcement title={devlog} content={devlog_content}/>
+    </ScrollView>
   );
 }
