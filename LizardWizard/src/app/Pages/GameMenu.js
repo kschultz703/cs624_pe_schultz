@@ -6,6 +6,7 @@ import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 're
 
 import Home from "./Home";
 import Pets from "./Pets";
+import Pet from "./Pet";
 import Market from "./Market";
 import Adventure from "./Adventure"
 
@@ -19,20 +20,14 @@ function HomeScreen({username, money}) {
 }
 
 function PetsStackScreen({ pets }) {
-  function PetsPlaceholder() {
-    return (
-      <View>
-        <Text>Pet Details Placeholder</Text>
-      </View>
-    );
-  }
-
   return (
     <Stack.Navigator>
       <Stack.Screen name="Pets">
         {(props) => <Pets {...props} pets={pets} />}
       </Stack.Screen>
-      <Stack.Screen name="Pet" component={PetsPlaceholder} />
+      <Stack.Screen name="Pet">
+        {(props) => <Pet {...props} pets={pets} />}
+      </Stack.Screen>
     </Stack.Navigator>
   );
 }
@@ -69,7 +64,7 @@ export default function GameMenu({ gameData }) {
                 <Tab.Screen name="Home">
                   {(props) => <HomeScreen username={username} money={money}/>}
                 </Tab.Screen>
-                <Tab.Screen name="Pets">
+                <Tab.Screen name="Pet List">
                   {(props) => <PetsStackScreen {...props} pets={pets}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
