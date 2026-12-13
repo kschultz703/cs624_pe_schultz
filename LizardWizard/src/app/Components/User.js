@@ -1,5 +1,5 @@
-import React, { Component } from 'react';
-import { StyleSheet, View, Image, Text, Platform } from 'react-native';
+import React from 'react';
+import { StyleSheet, View, Image, Text } from 'react-native';
 
 const userimage = require("../../../assets/images/user.png")
 const coin = require("../../../assets/images/coin.png")
@@ -37,7 +37,6 @@ const styles = StyleSheet.create({
         marginTop: 10,
         marginRight: 10,
         marginLeft: 10,
-        borderBottomWidth: 1,
     },
     cardContainer: {
         backgroundColor: "#4f5152",
@@ -67,7 +66,7 @@ const styles = StyleSheet.create({
     },
     usernameContainer: {
         borderColor: 'black',
-        width: 250,
+        width: "100%",
         borderBottomWidth: 1,
         alignItems: "center",
     },
