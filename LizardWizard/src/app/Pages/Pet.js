@@ -1,8 +1,12 @@
 import UnderConstruction from "./UnderConstruction";
 import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 'react-native';
 
-export default function Pet({pets}) {
+export default function Pet({ route }) {
+  const { pet } = route.params;
   return(
-      <Text>{pets.petname}</Text>
+      <View>
+        <Text>this is my pet</Text>
+        <Text>{pet.petname}</Text>
+      </View>     
   );
 }
