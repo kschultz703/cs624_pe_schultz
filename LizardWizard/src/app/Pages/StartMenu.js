@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import NewGame from "./NewGame";
 import LoadGame from "./LoadGame";
 import About from "./About";
-import Home from "./Home";
+import GameMenu from "./GameMenu"
 import Heading from "../Components/Heading";
 import Button from "../Components/Button";
 
@@ -41,9 +41,9 @@ function AboutScreen() {
   );
 }
 
-function HomeScreen() {
+function GameMenuScreen() {
   return (
-    <Home/>
+    <GameMenu/>
   );
 }
 
@@ -54,7 +54,7 @@ const RootStack = createNativeStackNavigator({
     NewGame: NewGameScreen,
     LoadGame: LoadGameScreen,
     About: AboutScreen,
-    Home: HomeScreen,
+    GameMenu: GameMenuScreen,
   }
 });
 

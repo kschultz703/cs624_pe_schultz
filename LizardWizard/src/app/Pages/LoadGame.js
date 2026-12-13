@@ -45,7 +45,7 @@ function load(save, navigation) {
     alert("There is an issue with this save file. Please try a different file or create a new game.");
     return;
   }
-  navigation.navigate("Home", gameData);
+  navigation.navigate("GameMenu", gameData);
 };
 
 function remove(save){

@@ -11,45 +11,31 @@ import Adventure from "./Adventure"
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
-function CitiesStackScreen({ cities }) {
-  function CityPlaceholder() {
-    return (
-      <View>
-        <Text>City Details Placeholder</Text>
-      </View>
-    );
-  }
-
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Cities">
-        {(props) => <Cities {...props} cities={cities} />}
-      </Stack.Screen>
-      <Stack.Screen name="City" component={CityPlaceholder} />
-    </Stack.Navigator>
+function HomeScreen() {
+  return(
+    <Home/>
   );
 }
 
-function CountryStackScreen({ countries }) {
-  function CountryPlaceholder() {
-    return (
-      <View>
-        <Text>Country Details Placeholder</Text>
-      </View>
-    )
-  }
-
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Countries">
-        {(props) => <Countries {...props} countries={countries} />}
-      </Stack.Screen>
-      <Stack.Screen name="Country" component={CountryPlaceholder} />
-    </Stack.Navigator>
+function PetsScreen() {
+  return(
+    <Pets/>
   );
 }
 
-export default function App() {
+function MarketScreen() {
+  return(
+    <Market/>
+  );
+}
+
+function AdventureScreen() {
+  return(
+    <Adventure/>
+  )
+}
+
+export default function GameMenu() {
   const [pets, setPets] = useState([]);
   const [money, setMoney] = useState();
 
@@ -66,16 +52,16 @@ export default function App() {
         <NavigationContainer>
             <Tab.Navigator>
                 <Tab.Screen name="Home">
-                {(props) => <HomeScreen/>}
+                  {(props) => <HomeScreen/>}
                 </Tab.Screen>
                 <Tab.Screen name="Pets">
-                {(props) => <PetScreen/>}
+                  {(props) => <PetsScreen/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
-                    {(props) => <MarketScreen/>}
+                  {(props) => <MarketScreen/>}
                 </Tab.Screen>
                 <Tab.Screen name="Adventure">
-                    {(props) => <AdventureScreen/>}
+                  {(props) => <AdventureScreen/>}
                 </Tab.Screen>
             </Tab.Navigator>
         </NavigationContainer>
