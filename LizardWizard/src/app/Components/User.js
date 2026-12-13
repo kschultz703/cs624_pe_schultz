@@ -1,21 +1,28 @@
 import React, { Component } from 'react';
 import { StyleSheet, View, Image, Text, Platform } from 'react-native';
 
+const userimage = require("../../../assets/images/user.png")
+const coin = require("../../../assets/images/coin.png")
+
 export default function User ({username, money}) {
         return (
             <View style={styles.container}> 
                 <View style={styles.cardContainer}>
-                    <View style={styles.cardImageContainer}>
+                    <View style={styles.userimageContainer}>
                         <Image 
-                            style={styles.cardImage}
-                            source = {require("../../../assets/images/user.png")}
+                            style={styles.userimage}
+                            source = {userimage}
                         />
                     </View>
                     <View style={styles.usernameContainer}>
                         <Text style={styles.username}>{username}</Text>
                     </View>
-                    <View>
-                        <Text style={styles.money}>Coins: {money}</Text>
+                    <View style={styles.moneyContainer}>
+                        <Image 
+                            style={styles.coin}
+                            source = {coin}
+                        />
+                        <Text style={styles.money}>{money}</Text>
                     </View>
                 </View>
             </View>
@@ -27,22 +34,24 @@ const profileCardColor = "dodgerblue";
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: "center",
-        alignItems: "right"
+        justifyContent: "flex-start",
+        alignItems: "flex-end",
+        marginTop: 10,
+        marginRight: 10,
     },
     cardContainer: {
-        backgroundColor: profileCardColor,
-        width: 300,
-        height: 400,
+        backgroundColor: "#404142",
+        width: 250,
+        height: 250,
         borderColor: "black",
-        borderWidth: 3,
+        borderWidth: 1,
         borderStyle: "solid",
         borderRadius: 20,
         alignItems: "center",
     },
-    cardImageContainer: {
+    userimageContainer: {
         backgroundColor: "white",
-        borderWidth: 3,
+        borderWidth: 4,
         borderColor: "black",
         width: 120,
         height: 120,
@@ -51,29 +60,33 @@ const styles = StyleSheet.create({
         marginTop: 30,
         paddingTop: 15
     },
-    cardImage: {
-        width: 80,
-        height: 80
-    },
-    cardName: {
-        color: 'white',
-        marginTop: 30,
-        fontWeight: "bold",
+    userimage: {
+        width: 70,
+        height: 70
     },
     usernameContainer: {
         borderColor: 'black',
-        borderBottomWidth: 3
+        width: 250,
+        borderBottomWidth: 1,
+        alignItems: "center",
     },
     username: {
+        color: "white",
         marginTop: 10,
         marginBottom: 10,
         fontWeight: "bold",
     },
-    money: {
+    moneyContainer: {
+        flexDirection: "row",
+        alignItems: "left",
         marginTop: 10,
-        marginRight: 40,
-        marginLeft: 40,
-        marginBottom: 10,
-        fontStyle: 'italic'
-    }
+    },
+    money: {
+        color: "white",
+        marginLeft: 10,
+    },
+    coin: {
+        width: 20,
+        height: 20
+    },
 })
