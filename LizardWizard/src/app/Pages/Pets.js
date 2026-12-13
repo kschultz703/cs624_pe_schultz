@@ -1,6 +1,6 @@
 import UnderConstruction from "./UnderConstruction";
 
-export default function Adventure() {
+export default function Pets() {
   return(
       <UnderConstruction/>
   );
