@@ -24,9 +24,8 @@ export default class Pets extends React.Component {
           {!pets.length && <CenterMessage message="No saved cities!" />}
           {pets.map((item, index) => (
             <TouchableWithoutFeedback onPress={() => this.navigate(item)} key={index}>
-              <View style={styles.cityContainer}>
-                <Text style={styles.city}>{item.city}</Text>
-                <Text style={styles.country}>{item.country}</Text>
+              <View style={styles.petContainer}>
+                <Text style={styles.petname}>{item.petname}</Text>
               </View>
             </TouchableWithoutFeedback>
           ))}
@@ -37,15 +36,12 @@ export default class Pets extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  cityContainer: {
+  petContainer: {
     padding: 10,
     borderBottomWidth: 2,
     borderBottomColor: "blue",
   },
-  city: {
+  petname: {
     fontSize: 20,
-  },
-  country: {
-    color: 'rgba(0, 0, 0, .5)',
   },
 });

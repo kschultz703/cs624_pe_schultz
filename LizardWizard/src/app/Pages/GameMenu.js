@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
+import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 'react-native';
 
 import Home from "./Home";
 import Pets from "./Pets";
@@ -17,9 +18,22 @@ function HomeScreen({username, money}) {
   );
 }
 
-function PetsScreen(pets) {
-  return(
-    <Pets pets={pets}/>
+function PetsStackScreen({ pets }) {
+  function PetsPlaceholder() {
+    return (
+      <View>
+        <Text>Pet Details Placeholder</Text>
+      </View>
+    );
+  }
+
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="Pets">
+        {(props) => <Pets {...props} pets={pets} />}
+      </Stack.Screen>
+      <Stack.Screen name="Pet" component={PetsPlaceholder} />
+    </Stack.Navigator>
   );
 }
 
@@ -56,7 +70,7 @@ export default function GameMenu({ gameData }) {
                   {(props) => <HomeScreen username={username} money={money}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Pets">
-                  {(props) => <PetsScreen/>}
+                  {(props) => <PetsStackScreen {...props} pets={pets}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
                   {(props) => <MarketScreen/>}
