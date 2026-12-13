@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View, Image, Text } from 'react-native';
 
 const userimage = require("../../../assets/images/user.png")
