@@ -2,6 +2,7 @@ import { Text, Image, TouchableHighlight, StyleSheet } from "react-native";
 
 const Button = ({ text, image, onPress, isActive=true, buttonWidth=200 }) => (
     <TouchableHighlight onPress={onPress}
+                        disabled={!isActive}
                         style={[styles.button, { width: buttonWidth },
                         isActive ? styles.enabled : styles.disabled]}>
         <Text style={styles.text}>
