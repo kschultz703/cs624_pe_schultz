@@ -38,8 +38,7 @@ export default class Pets extends React.Component {
 const styles = StyleSheet.create({
   petContainer: {
     padding: 10,
-    borderBottomWidth: 2,
-    borderBottomColor: "blue",
+    borderBottomWidth: 1,
   },
   petname: {
     fontSize: 20,

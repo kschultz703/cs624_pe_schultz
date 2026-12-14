@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import PetBox from "../Components/PetBox";
 
 const petImages = {
@@ -27,8 +27,8 @@ export default function Pet({ route }) {
   const image = petImages[`${pet.type}_${pet.color}`];
   
   return(
-      <View>
-        <PetBox image={image} />
-      </View>     
+      <ScrollView>
+        <PetBox image={image} name={pet.petname} type={pet.type} color={pet.color}/>
+      </ScrollView>     
   );
 }

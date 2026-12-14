@@ -1,18 +1,21 @@
-import { StyleSheet, View, Image } from 'react-native';
+import { StyleSheet, View, Image, Text, ScrollView } from 'react-native';
+import Heading from "./Heading";
 
-export default function PetBox ({image, petType}) {
+export default function PetBox ({image, name, type, color}) {
     return (
-        <View style={styles.container}> 
-            <View style={styles.petContainer}>
-                <Image source={image} style={styles.image} resizeMode="contain" />
+        <ScrollView>
+            <View style={styles.container}> 
+                <View style={styles.petContainer}>
+                    <Image source={image} style={styles.image} resizeMode="contain" />
+                </View>
             </View>
-        </View>
-    );
-}
+        </ScrollView>
+)}
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
         marginTop: 25,
@@ -28,9 +31,24 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         alignItems: "center",
         marginBottom: 10,
-        width: "50%",
+        width: "80%",
+        height: 500,
+    },
+    nameContainer: {
+        borderBottomWidth: 1,
+    },
+    name: {
+        fontSize: 25,
+    },
+    detailsContainer: {
+        width: "40%",
+        justifyContent: "top",
+        marginLeft: 20,
+    },
+    details: {
+        fontSize: 20,
     },
     image: {
-        height: 400,
+        width: "40%",
     },
 })
