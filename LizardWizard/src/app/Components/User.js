@@ -8,19 +8,13 @@ export default function User ({username, money}) {
             <View style={styles.container}> 
                 <View style={styles.cardContainer}>
                     <View style={styles.userimageContainer}>
-                        <Image 
-                            style={styles.userimage}
-                            source = {userimage}
-                        />
+                        <Image style={styles.userimage}source = {userimage}/>
                     </View>
                     <View style={styles.usernameContainer}>
                         <Text style={styles.username}>{username}</Text>
                     </View>
                     <View style={styles.moneyContainer}>
-                        <Image 
-                            style={styles.coin}
-                            source = {coin}
-                        />
+                        <Image style={styles.coin} source = {coin}/>
                         <Text style={styles.money}>{money}</Text>
                     </View>
                 </View>

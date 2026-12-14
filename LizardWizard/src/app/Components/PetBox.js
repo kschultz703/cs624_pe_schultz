@@ -1,6 +1,6 @@
 import { StyleSheet, View, Image, Text, ScrollView, Platform } from 'react-native';
 
-export default function PetBox ({image, name, type, color}) {
+export default function PetBox ({image, name, type, color, element}) {
     return (
         <ScrollView>
             <View style={styles.container}> 
@@ -13,6 +13,7 @@ export default function PetBox ({image, name, type, color}) {
                 <View style={styles.detailsContainer}>
                     <Text style={styles.details}>Type: {type}</Text>
                     <Text style={styles.details}>Color: {color}</Text>
+                    <Text style={styles.details}>Element: {element}</Text>
                 </View>
             </View>
         </ScrollView>

@@ -3,8 +3,8 @@
     "username": "Soup",
     "money": "500",
     "pets": [
-      { "id": "1", "petname": "Sky", "type": "frog", "color": "blue" },
-      { "id": "2", "petname": "Cheese", "type": "salamander", "color": "orange" },
-      { "id": "3", "petname": "Lavender", "type": "gecko", "color": "purple" }
+      { "id": "1", "petname": "Sky", "type": "frog", "color": "blue", "element": "water" },
+      { "id": "2", "petname": "Cheese", "type": "salamander", "color": "orange", "element": "fire" },
+      { "id": "3", "petname": "Lavender", "type": "gecko", "color": "purple", "element": "arcane" }
     ]
 }

@@ -32,9 +32,9 @@ function PetsStackScreen({ pets }) {
   );
 }
 
-function MarketScreen() {
+function MarketScreen({username, money}) {
   return(
-    <Market/>
+    <Market username={username} money={money}/>
   );
 }
 
@@ -68,7 +68,7 @@ export default function GameMenu({ gameData }) {
                   {(props) => <PetsStackScreen {...props} pets={pets}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
-                  {(props) => <MarketScreen/>}
+                  {(props) => <MarketScreen username={username} money={money}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Adventure">
                   {(props) => <AdventureScreen/>}

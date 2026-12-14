@@ -28,7 +28,7 @@ export default function Pet({ route }) {
   
   return(
       <ScrollView>
-        <PetBox image={image} name={pet.petname} type={pet.type} color={pet.color}/>
+        <PetBox image={image} name={pet.petname} type={pet.type} color={pet.color} element={pet.element}/>
       </ScrollView>     
   );
 }
