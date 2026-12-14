@@ -10,7 +10,7 @@ export default function Credits() {
 
         <Text>- Art -</Text>
         <Text style={styles.body}>
-          The art for Lizard Wizards was drawn or edited haphazardly by Kaylee Schultz, who has never seen a lizard before in her life.
+          The art for Lizard Wizards was drawn or edited in PhotoPea haphazardly by Kaylee Schultz, who has never seen a lizard before in her life.
           No AI was used in the production of these images.
         </Text>
 
@@ -30,8 +30,6 @@ const styles = StyleSheet.create({
     container: {
         alignItems: 'center',
         marginTop: 50,
-        borderBottomColor: "#222222",
-        borderBottomWidth: 1,
         width: "50%",
     },
     headerText: {
