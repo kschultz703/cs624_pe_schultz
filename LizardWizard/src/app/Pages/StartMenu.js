@@ -1,5 +1,5 @@
-import { Text, View, StyleSheet } from "react-native";
-import { createStaticNavigation, useNavigation, NavigationIndependentTree } from '@react-navigation/native';
+import { View, StyleSheet } from "react-native";
+import { createStaticNavigation, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import NewGame from "./NewGame";
 import LoadGame from "./LoadGame";

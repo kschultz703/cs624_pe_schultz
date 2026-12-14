@@ -1,14 +1,14 @@
 import { Component } from 'react';
 import { StyleSheet, View, ScrollView} from 'react-native';
 import ElementCard from "./ElementCard";
-import Heading from "./Components/Heading";
+import Heading from "../Components/Heading";
 
-const fireIcon = require("../../assets/images/fire.png");
-const waterIcon = require("../../assets/images/wave.png");
-const lightIcon = require("../../assets/images/sun.png");
-const shadowIcon = require("../../assets/images/moon.png");
-const arcaneIcon = require("../../assets/images/magic.png");
-const natureIcon = require("../../assets/images/forest.png");
+const fireIcon = require("../../../assets/images/fire.png");
+const waterIcon = require("../../../assets/images/wave.png");
+const lightIcon = require("../../../assets/images/sun.png");
+const shadowIcon = require("../../../assets/images/moon.png");
+const arcaneIcon = require("../../../assets/images/magic.png");
+const natureIcon = require("../../../assets/images/forest.png");
 
 const fireDescription = "Fire Wizards specialize in combat. They took \"don't fight fire with fire\" as a personal challenge.";
 const waterDescription = "Water Wizards are extremely versatile. They can attack with ice spells, and heal themselves or their allies with cleansing water.";
