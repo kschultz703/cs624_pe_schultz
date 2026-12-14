@@ -53,7 +53,7 @@ export default function GameMenu({ gameData }) {
     setPets((prevPets) => [...prevPets, pet]);
   };
 
-  const addMoney = (money) => {
+  const updateMoney = (money) => {
     setMoney((prevMoney) => [...prevMoney, money]);
   };
 
@@ -68,7 +68,7 @@ export default function GameMenu({ gameData }) {
                   {(props) => <PetsStackScreen {...props} pets={pets}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
-                  {(props) => <MarketScreen username={username} money={money}/>}
+                  {(props) => <MarketScreen username={username} money={money} updateMoney={updateMoney} />}
                 </Tab.Screen>
                 <Tab.Screen name="Adventure">
                   {(props) => <AdventureScreen/>}
