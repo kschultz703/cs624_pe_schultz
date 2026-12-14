@@ -9,21 +9,21 @@ export default function Market({username, money}) {
   return(
       <ScrollView>
         <User username={username} money={money}/>
-        <Heading headerText="Market"/>
+        <Heading headerText="Magic Market"/>
         <View style={styles.buttonContainer}>
           <View style={styles.buttonRow}>
-            <Button text="Adopt Random Pet"/>
+            <Button text="Adopt Random Pet" onPress={() => buyAdoptRandomPet(money, 250)}/>
             <Image source = {coin} style={styles.coin}/>
-            <Text>200</Text>
+            <Text>250</Text>
           </View>
           <View style={styles.buttonRow}>
-            <Button text="Change Type" isActive={false}/>
-            <Image source = {coin} onPress={() => buyChangeType(money, 500)} style={styles.coin}/>  
+            <Button text="Change Type" onPress={() => buyChangeType(money, 500)} isActive={false}/>
+            <Image source = {coin} style={styles.coin}/>  
             <Text>500</Text>
           </View>
           <View style={styles.buttonRow}>
-            <Button text="Change Color" isActive={false}/>
-            <Image source = {coin} onPress={() => buyChangeColor(money, 500)} style={styles.coin}/>    
+            <Button text="Change Color" onPress={() => buyChangeColor(money, 500)} isActive={false}/>
+            <Image source = {coin}  style={styles.coin}/>    
             <Text>500</Text>
           </View>
           <View style={styles.buttonRow}>
@@ -36,14 +36,15 @@ export default function Market({username, money}) {
   );
 }
 
-function buyAdoptRandomPet() {
+function buyAdoptRandomPet(money, cost) {
   if(cost > money) {
-    // todo decrement money
-    // create random pet
+    alert("You do not have enough money to purchase this item.");
+  } else {
+    money = money - cost;
   }
 }
 
-function buyChangeType() {
+function buyChangeType(money, cost) {
   if(cost > money) {
     alert("You do not have enough money to purchase this item.");
   } else {
@@ -51,7 +52,7 @@ function buyChangeType() {
   }
 }
 
-function buyChangeColor() {
+function buyChangeColor(money, cost) {
   if(cost > money) {
     alert("You do not have enough money to purchase this item.");
   } else {
