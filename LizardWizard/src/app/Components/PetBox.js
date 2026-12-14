@@ -1,5 +1,4 @@
-import { StyleSheet, View, Image, Text, ScrollView } from 'react-native';
-import Heading from "./Heading";
+import { StyleSheet, View, Image, Text, ScrollView, Platform } from 'react-native';
 
 export default function PetBox ({image, name, type, color}) {
     return (
@@ -8,20 +7,27 @@ export default function PetBox ({image, name, type, color}) {
                 <View style={styles.petContainer}>
                     <Image source={image} style={styles.image} resizeMode="contain" />
                 </View>
+                <View style={styles.detailsContainer}>
+                    <Text style={styles.name}>{name}</Text>
+                </View>
+                <View style={styles.detailsContainer}>
+                    <Text style={styles.details}>Type: {type}</Text>
+                    <Text style={styles.details}>Color: {color}</Text>
+                </View>
             </View>
         </ScrollView>
-)}
+    )
+}
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
         marginTop: 25,
         marginLeft: 10,
         marginRight: 10,
-        marginBotton: 10,
+        marginBottom: 10,
     },
     petContainer: {
         backgroundColor: "#4f5152",
@@ -30,25 +36,37 @@ const styles = StyleSheet.create({
         borderStyle: "solid",
         borderRadius: 20,
         alignItems: "center",
+        justifyContent: "center",
         marginBottom: 10,
-        width: "80%",
-        height: 500,
+        width: "60%",
+        height: 200,
+        ...Platform.select({
+        ios: {
+          height: 200,
+        },
+        android: {
+          height:200,
+        },
+        default: {
+          height: 500,
+        }}),
     },
-    nameContainer: {
+    detailsContainer: {
         borderBottomWidth: 1,
+        marginBottom: 10,
+        width: "60%",
+        justifyContent: "center",
+        alignItems: "center",
     },
     name: {
         fontSize: 25,
-    },
-    detailsContainer: {
-        width: "40%",
-        justifyContent: "top",
-        marginLeft: 20,
+        marginBottom: 10,
     },
     details: {
         fontSize: 20,
+        marginBottom: 10,
     },
     image: {
-        width: "40%",
+        width: "60%",
     },
 })
