@@ -8,7 +8,8 @@ const announcement_content =  "Hello, and welcome to Lizard Wizards! " +
                               "Several features of the site are still under development. " + 
                               "Please check the developer log for a list. ";
 const devlog = "Developer Log";
-const devlog_content =  "Upcoming features for Lizard Wizards include Adventure Mode " +
+const devlog_content =  "Upcoming features for Lizard Wizards include Adventure Mode, " +
+                        " additional pet customizations, " +
                         "and accessibility features such as Light Mode / Dark Mode customization.";
 
 export default function Home({username, money}) {
