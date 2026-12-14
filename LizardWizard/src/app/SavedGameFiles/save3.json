@@ -1,8 +1,8 @@
 {
     "id": 3,
     "username": "Crouton",
-    "money": "500",
+    "money": "5000",
     "pets": [
-        { "id": "1", "petname": "Blorbo", "type": "salamander", "color": "purple", "element": "shadow" }
+        { "id": "1", "petname": "Blorbo Moneybags", "type": "salamander", "color": "purple", "element": "shadow" }
     ]
 }

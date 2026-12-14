@@ -21,15 +21,15 @@ export default function LoadGame() {
       <View style={styles.buttonContainer}>
         <View style={styles.buttonRow}>
           <Button text="Game #1" onPress={() => load(save1, navigation)} isActive={save1enabled}/>
-          <Button image={removeIcon} onPress={() => setSave1enabled(false)} buttonWidth={40}/>
+          <Button image={removeIcon} onPress={() => setSave1enabled(false)} buttonWidth={40} isActive={save1enabled}/>
         </View>
         <View style={styles.buttonRow}>
           <Button text="Game #2" onPress={() => load(save2, navigation)} isActive={save2enabled}/>
-          <Button image={removeIcon} onPress={() => setSave2enabled(false)} buttonWidth={40}/>
+          <Button image={removeIcon} onPress={() => setSave2enabled(false)} buttonWidth={40} isActive={save2enabled}/>
         </View>
         <View style={styles.buttonRow}>
           <Button text="Game #3" onPress={() => load(save3, navigation)} isActive={save3enabled}/>
-          <Button image={removeIcon} onPress={() => setSave3enabled(false)} buttonWidth={40}/>
+          <Button image={removeIcon} onPress={() => setSave3enabled(false)} buttonWidth={40} isActive={save3enabled}/>
         </View>
       </View>
     </View>
@@ -41,21 +41,6 @@ function load(save, navigation) {
     navigation.navigate("GameMenu", save);
   }
 };
-
-function remove(save){
-  if(save.id == 1) {
-    setSave1enabled(false)
-  }
-  else if(save.id == 2) {
-    setSave2enabled(false)
-  }
-  else if(save.id == 3) {
-    setSave3enabled(false)
-  }
-  else {
-    return;
-  }
-}
 
 const styles = StyleSheet.create({
   container: {

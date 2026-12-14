@@ -28,6 +28,7 @@ export default function NewGame() {
           onChangeText={setName}
           style={styles.textInput}
           value={name}
+          maxLength={15}
         />
 
         <Text style={styles.label}>Pet Name</Text>
@@ -35,6 +36,7 @@ export default function NewGame() {
           onChangeText={setPetname}
           style={styles.textInput}
           value={petname}
+          maxLength={15}
         />
 
         <Text style={styles.label}>Type</Text>
@@ -69,7 +71,7 @@ export default function NewGame() {
           value={id}
         />
 
-        <Button text="Start Game" onPress={() => startGame(name, petname, type, color, element, id, navigation)} />
+        <Button text="Start Game" onPress={() => startGame(name, petname, type.toLowerCase(), color.toLowerCase(), element.toLowerCase(), id, navigation)} />
       </View>
     </ScrollView>
   );
