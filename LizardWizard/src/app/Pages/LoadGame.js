@@ -24,7 +24,7 @@ export default function LoadGame() {
           <Button image={removeIcon} onPress={() => remove(save2)} buttonWidth={40}/>
         </View>
         <View style={styles.buttonRow}>
-          <Button text="Game #2" onPress={() => load(save3, navigation)} isActive={true}/>
+          <Button text="Game #3" onPress={() => load(save3, navigation)} isActive={true}/>
           <Button image={removeIcon} onPress={() => remove(save3)} buttonWidth={40}/>
         </View>
       </View>

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
-import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 'react-native';
 
 import Home from "./Home";
 import Pets from "./Pets";
@@ -32,9 +31,9 @@ function PetsStackScreen({ pets }) {
   );
 }
 
-function MarketScreen({username, money}) {
+function MarketScreen({username, money, addPet, updateMoney}) {
   return(
-    <Market username={username} money={money}/>
+    <Market username={username} money={money} addPet={addPet} updateMoney={updateMoney}/>
   );
 }
 
@@ -53,8 +52,8 @@ export default function GameMenu({ gameData }) {
     setPets((prevPets) => [...prevPets, pet]);
   };
 
-  const updateMoney = (money) => {
-    setMoney((prevMoney) => [...prevMoney, money]);
+  const updateMoney = (amount) => {
+    setMoney((prevMoney) => Number(prevMoney) + amount);
   };
 
   return (
@@ -68,7 +67,7 @@ export default function GameMenu({ gameData }) {
                   {(props) => <PetsStackScreen {...props} pets={pets}/>}
                 </Tab.Screen>
                 <Tab.Screen name="Market">
-                  {(props) => <MarketScreen username={username} money={money} updateMoney={updateMoney} />}
+                  {(props) => <MarketScreen username={username} money={money} addPet={addPet} updateMoney={updateMoney} />}
                 </Tab.Screen>
                 <Tab.Screen name="Adventure">
                   {(props) => <AdventureScreen/>}
