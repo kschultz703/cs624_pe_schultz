@@ -9,8 +9,7 @@ const CenterMessage = ({ message }) => (
 const styles = StyleSheet.create({
   emptyContainer: {
     padding: 10,
-    borderBottomWidth: 2,
-    borderBottomColor: "blue"
+    borderBottomWidth: 1,
   },
   message: {
     alignSelf: 'center',

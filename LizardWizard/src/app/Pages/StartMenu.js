@@ -43,7 +43,7 @@ function AboutScreen() {
 
 function GameMenuScreen({ route }) {
   return (
-    <GameMenu gameData={route.params}/>
+    <GameMenu save={route.params}/>
   );
 }
 

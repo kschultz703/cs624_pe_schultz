@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigation } from "@react-navigation/native";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Heading from "../Components/Heading";
 import Button from "../Components/Button";
@@ -7,15 +8,16 @@ const types = ["gecko", "salamander", "frog"]
 const colors = ["red", "orange", "yellow", "green", "blue", "purple"]
 const elements = ["fire", "water", "nature", "arcane", "shadow", "light"]
 const saves = ["1", "2", "3"];
-const money = 500;
+const initialMoney = 500;
 
 export default function NewGame() {
+  const navigation = useNavigation();
   const [name, setName] = useState("");
   const [petname, setPetname] = useState("");
   const [type, setType] = useState("");
   const [color, setColor] = useState("");
   const [element, setElement] = useState("");
-  const [savespot, setSavespot] = useState("");
+  const [id, setId] = useState("");
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -62,35 +64,53 @@ export default function NewGame() {
         <Text style={styles.label}>Save Spot</Text>
         <Text>Options: "1", "2", "3"</Text>
         <TextInput
-          onChangeText={setSavespot}
+          onChangeText={setId}
           style={styles.textInput}
-          value={savespot}
+          value={id}
         />
 
-        <Button text="Start Game" onPress={() => startGame(name, petname, type, color, element, savespot)} />
+        <Button text="Start Game" onPress={() => startGame(name, petname, type, color, element, id, navigation)} />
       </View>
     </ScrollView>
   );
 }
 
-function startGame(name, petname, type, color, element, savespot) {
-  if (!name || !petname || !type || !color || !element || !savespot) {
+function startGame(name, petname, type, color, element, id, navigation) {
+  if (!name || !petname || !type || !color || !element || !id) {
     alert("Please select an option for every field.");
     return;
   }
-  if(validInputs(type, color, element, savespot)){
-    alert("YAY LOADING GAME");
+  if(validInputs(type, color, element, id)) {
+    const save = toJson(name, petname, type, color, element, id);
+    navigation.navigate("GameMenu", save);
   } else {
     alert("Invalid input. Please check your entries and try again.");
     return;
   }
 }
 
-function validInputs(type, color, element, savespot) {
+function validInputs(type, color, element, id) {
   return types.includes(type) 
       && colors.includes(color) 
       && elements.includes(element) 
-      && saves.includes(savespot);
+      && saves.includes(id);
+}
+
+function toJson(name, petname, type, color, element, id) {
+  return {
+    id: Number(id),
+    username: name,
+    money: String(initialMoney),
+    pets: [
+      {
+        id: "1",
+        petname,
+        type,
+        color,
+        element,
+      },
+    ],
+  };
 }
 
 const styles = StyleSheet.create({

@@ -33,19 +33,7 @@ export default function LoadGame() {
 }
 
 function load(save, navigation) {
-  let gameData;
-  try {
-    const id = save.id
-    const username = save.username
-    const money = save.money
-    const pets = save.pets
-    gameData = { id, username, money, pets };
-  } catch (error) {
-    console.log(error)
-    alert("There is an issue with this save file. Please try a different file or create a new game.");
-    return;
-  }
-  navigation.navigate("GameMenu", gameData);
+  navigation.navigate("GameMenu", save);
 };
 
 function remove(save){
