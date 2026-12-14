@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 're
 import PetBox from "../Components/PetBox";
 import PetInfoBox from "../Components/PetInfoBox";
 
+const userimage = require("../../../assets/images/user.png")
+
 export default function Pet({ route }) {
   const { pet } = route.params;
   return(
