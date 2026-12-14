@@ -3,6 +3,6 @@
     "username": "Crouton",
     "money": "500",
     "pets": [
-        { "id": "1", "petname": "Strawberry", "type": "frog", "color": "pink" }
+        { "id": "1", "petname": "Strawberry", "type": "frog", "color": "red" }
     ]
 }
